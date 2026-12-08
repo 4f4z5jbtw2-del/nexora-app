@@ -12,7 +12,7 @@
 ## Important : base de données existante
 Le projet Supabase existant contient déjà des joueurs, des identifiants bcrypt, 192 questions, 192 traductions françaises, des catégories, des parties et des éléments cosmétiques. La migration database/nexora_complete.sql est additive : elle ne supprime pas les tables ni les questions. Elle ajoute le lien entre le compte Auth et le joueur, les sessions Solo, les fonctions de score et les restrictions d'accès nécessaires.
 
-Ne déploie pas le frontend avant d'avoir appliqué la migration et déployé les deux Edge Functions. Le code du navigateur ne contient jamais la clé service_role.
+La migration SQL additive a été appliquée au projet Supabase existant et vérifiée : les 192 questions, 192 traductions, 3 joueurs et les tables d'origine sont toujours présents. Les Edge Functions ne sont pas encore déployées ; le frontend ne fonctionnera pas tant que les deux fonctions ne seront pas déployées. Le code du navigateur ne contient jamais la clé service_role.
 
 ## Déploiement Supabase
 1. Vérifie que le projet sélectionné est Quiz Arena (référence aouvxycypbeuhupkmuoi).
