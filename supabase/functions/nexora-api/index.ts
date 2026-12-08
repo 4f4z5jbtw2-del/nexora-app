@@ -180,6 +180,10 @@ Deno.serve(async (req: Request) => {
 
     if (action === "room_state") {
       const roomId = String(body.roomId ?? "");
+      const { data: membership, error: membershipError } = await db.from("game_players")
+        .select("id").eq("game_id", roomId).eq("player_id", playerId).maybeSingle();
+      if (membershipError) throw membershipError;
+      if (!membership) return json({ error: "Tu ne fais pas partie de cette salle." }, 403);
       await db.rpc("nexora_tick_game", { p_game_id: roomId });
       const { data: game, error } = await db.from("games").select("*").eq("id", roomId).single();
       if (error || !game) throw new Error("Salle introuvable.");
