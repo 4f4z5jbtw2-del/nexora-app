@@ -228,6 +228,9 @@ grant execute on function public.nexora_submit_solo(uuid,uuid,text,integer,doubl
 grant execute on function public.nexora_tick_game(uuid) to service_role;
 grant execute on function public.nexora_record_solo_answer(uuid,uuid,bigint,integer) to service_role;
 grant execute on function public.nexora_record_game_answer(uuid,uuid,integer) to service_role;
+revoke execute on function public.nexora_record_solo_answer(uuid,uuid,bigint,integer) from public, anon, authenticated;
+revoke execute on function public.nexora_record_game_answer(uuid,uuid,integer) from public, anon, authenticated;
+alter function public.nexora_points(boolean,double precision) set search_path = public, extensions;
 
 -- Remove direct browser access to player credentials, answer keys and match mutations.
 revoke all on public.players, public.nexora_credentials, public.games, public.game_players,
