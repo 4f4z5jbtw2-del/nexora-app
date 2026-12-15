@@ -1,0 +1,7 @@
+project_id = "aouvxycypbeuhupkmuoi"
+
+[functions.nexora-auth]
+verify_jwt = false
+
+[functions.nexora-api]
+verify_jwt = true
