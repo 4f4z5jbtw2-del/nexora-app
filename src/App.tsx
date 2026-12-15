@@ -152,7 +152,7 @@ export default function App() {
     setError(""); setNotice(""); setBusy(true);
     try {
       const result = await callApi<any>({
-        action: "start_solo", language, difficulty, category: category || null,
+        action: "start_solo", language, difficulty, category: null,
       });
       setRunId(result.runId);
       setQuestions(result.questions ?? []);
