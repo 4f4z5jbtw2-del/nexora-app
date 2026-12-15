@@ -46,7 +46,7 @@ Deno.serve(async (req: Request) => {
         const tr: any = map.get(String(q.id));
         return { id: q.id, prompt: tr?.question ?? q.question,
           options: tr?.options ?? q.options, explanation: tr?.explanation ?? q.explanation ?? "",
-          position: q.position ?? 0 };
+          position: q.position ?? 0, missingTranslation: !tr };
       });
     }
 
@@ -90,7 +90,10 @@ Deno.serve(async (req: Request) => {
       }
       const categories = Object.entries(categoryCounts).map(([label,count]) => ({ slug: slugify(label), label, count }))
         .sort((a,b) => a.label.localeCompare(b.label, "fr"));
-      return json({ categories, difficultyCounts, questionTotal: questions?.length ?? 0, contentLanguages: ["fr"] });
+      const { data: languageRows, error: languageError } = await db.from("question_translations").select("language");
+      if (languageError) throw languageError;
+      const contentLanguages = [...new Set((languageRows ?? []).map((row: any) => row.language))].sort();
+      return json({ categories, difficultyCounts, questionTotal: questions?.length ?? 0, contentLanguages });
     }
 
     if (action === "leaderboard") {
@@ -114,7 +117,7 @@ Deno.serve(async (req: Request) => {
       }).select("id").single();
       if (runError) throw runError;
       const visible = await translatedQuestions(questions, language);
-      return json({ runId: run.id, questions: visible, contentLanguage: "fr", fallback: language !== "fr" });
+      return json({ runId: run.id, questions: visible, contentLanguage: language, fallback: visible.some((q: any) => q.missingTranslation) });
     }
 
     if (action === "answer_solo") {
