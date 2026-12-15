@@ -78,7 +78,7 @@ export default function App() {
   const [register, setRegister] = useState(false);
   const [tab, setTab] = useState<Tab>("solo");
   const [language, setLanguage] = useState<Language>("fr");
-  const [difficulty, setDifficulty] = useState<Difficulty>("medium");
+  const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState<Category[]>([]);
   const [difficultyCounts, setDifficultyCounts] = useState<Record<string,number>>({});
@@ -316,16 +316,20 @@ export default function App() {
       {notice&&<div className="alert success-box"><Check size={16}/>{notice}<button onClick={()=>setNotice("")}>×</button></div>}
 
       {tab==="solo"&&<section className="content-grid">
-        <div className="hero-panel"><div className="hero-copy"><span className="tag">NEXORA LEARNING ARENA</span><h1>Apprends.<br/><em>Progresse.</em><br/>Dépasse-toi.</h1><p>Chaque question t'apporte de nouvelles connaissances et te rapproche du niveau suivant.</p></div><div className="hero-symbol"><Shield size={118}/><span>N</span></div></div>
+        <div className="hero-panel"><div className="hero-copy"><span className="tag">NEXORA · APPRENDS DE TOUT</span><h1>Découvre.<br/><em>Comprends.</em><br/>Deviens cultivé.</h1><p>Des faits étonnants, des découvertes et des connaissances venues de tous les domaines. Chaque partie t'apprend quelque chose.</p></div><div className="hero-symbol"><Shield size={118}/><span>N</span></div></div>
         {!questions.length?<div className="panel settings-panel">
-          <div className="panel-heading"><div><p className="eyebrow">MODE SOLO</p><h3>{t.settings}</h3></div><BookOpen/></div>
+          <div className="panel-heading"><div><p className="eyebrow">TON PARCOURS DE CULTURE GÉNÉRALE</p><h3>Un monde de connaissances, niveau après niveau</h3></div><BookOpen/></div>
+          <p className="muted">Tous les thèmes sont mélangés dans chaque niveau : histoire, sciences, géographie, nature, inventions, arts, langues, espace, société, gastronomie et bien d'autres. Tu ne choisis pas une matière : tu explores tout.</p>
           <div className="form-grid">
-            <label>{t.language}<select value={language} onChange={(e)=>setLanguage(e.target.value as Language)}><option value="fr">Français</option><option value="es">Español</option><option value="en">English</option></select></label>
-            <label>{t.difficulty}<select value={difficulty} onChange={(e)=>setDifficulty(e.target.value as Difficulty)}>{DIFFICULTIES.map(d=><option key={d.id} value={d.id} disabled={!(difficultyCounts[d.id]??0)}>{d.label[language]} · {difficultyCounts[d.id]??0}</option>)}</select></label>
-            <label className="wide">{t.category}<select value={category} onChange={(e)=>setCategory(e.target.value)}><option value="">{t.all}</option>{categories.map(c=><option key={c.slug} value={c.slug}>{c.label} · {c.count}</option>)}</select></label>
+            <label className="wide">{t.language}<select value={language} onChange={(e)=>setLanguage(e.target.value as Language)}><option value="fr">Français</option><option value="es">Español</option><option value="en">English</option></select></label>
           </div>
-          <button className="primary" onClick={startSolo} disabled={busy||selectedDifficultyCount===0}>{busy?"…":t.play}<ChevronRight size={18}/></button>
-          <p className="tiny muted">{selectedDifficultyCount} {t.available} · 15 secondes par question · 10 questions maximum</p>
+          <div className="learning-levels">
+            {DIFFICULTIES.map((d,i)=><button key={d.id} className={difficulty===d.id?"learning-level selected":"learning-level"} onClick={()=>setDifficulty(d.id)} disabled={!(difficultyCounts[d.id]??0)}>
+              <span className="level-number">0{i+1}</span><span className="level-copy"><b>{["Facile · Découverte","Moyen · Curiosité","Supérieur · Approfondissement","Expert · Maîtrise"][i]}</b><small>{["Les grandes découvertes et les faits étonnants pour construire tes bases.","Les mêmes grands domaines, avec davantage de détails et de liens.","Des connaissances plus précises, des nuances et des explications approfondies.","Des faits pointus et des questions exigeantes pour aller très loin."][i]}</small><small>{difficultyCounts[d.id]??0} {t.available}</small></span><ChevronRight size={18}/></button>)}
+          </div>
+          <div className="learning-note"><b>La règle NEXORA</b><p>On commence par découvrir un peu de tout. Puis on revient sur ces mêmes thèmes avec plus de profondeur. Le but n'est pas seulement de gagner des points : c'est d'apprendre réellement.</p></div>
+          <button className="primary" onClick={startSolo} disabled={busy||selectedDifficultyCount===0}>{busy?"…":"Commencer le niveau "+DIFFICULTIES.find(d=>d.id===difficulty)?.label[language]}<ChevronRight size={18}/></button>
+          <p className="tiny muted">Questions mélangées · 15 secondes par question · 10 questions par partie. Les niveaux sans questions publiées restent indisponibles pour le moment.</p>
         </div>:<div className="panel quiz-panel">
           <div className="quiz-meta"><span>{t.question.toUpperCase()} {questionIndex+1}/{questions.length}</span><span className="timer"><Clock3 size={15}/>{remaining}s</span></div>
           <div className="progress-track"><div style={{width:((questionIndex+1)/questions.length*100)+"%"}}/></div>
