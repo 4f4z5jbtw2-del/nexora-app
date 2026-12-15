@@ -21,3 +21,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   .panel{padding:16px}
   .room-code b{font-size:28px;letter-spacing:4px}
 }
+
+
+/* Nexora Solo: all-knowledge learning path */
+.learning-levels{display:grid;gap:12px;margin:22px 0}
+.learning-level{display:flex;align-items:center;gap:16px;width:100%;padding:18px;border:1px solid var(--border,#26364d);border-radius:16px;background:rgba(255,255,255,.025);color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.learning-level:hover:not(:disabled),.learning-level.selected{border-color:var(--accent,#79a9ff);background:rgba(80,130,210,.12)}
+.learning-level:disabled{opacity:.42;cursor:not-allowed}
+.level-number{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:rgba(120,160,220,.13);font-weight:800;letter-spacing:.04em}
+.level-copy{display:grid;gap:5px;flex:1}
+.level-copy b{font-size:15px}
+.level-copy small{color:var(--muted,#9aa9bd);line-height:1.45}
+.learning-note{margin:18px 0;padding:16px 18px;border-left:3px solid var(--accent,#79a9ff);background:rgba(120,160,220,.07);border-radius:0 12px 12px 0}
+.learning-note p{margin:6px 0 0;color:var(--muted,#9aa9bd);line-height:1.55}
